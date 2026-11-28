@@ -1,0 +1,66 @@
+{
+  "name": "blueping",
+  "version": "2.0.0",
+  "description": "Email inboxes for AI agents: the Blueping client for Node.js. One call gives an agent its own inbox; read mail as JSON, wait for verification codes (OTP), send and reply. Typed, with a CLI and no dependencies.",
+  "keywords": [
+    "email",
+    "email-api",
+    "inbox",
+    "ai-agents",
+    "agent-email",
+    "ai-agent-email",
+    "email-for-ai-agents",
+    "agent-inbox",
+    "email-inbox",
+    "inbound-email",
+    "email-to-json",
+    "verification-code",
+    "otp",
+    "webhooks",
+    "mcp",
+    "sdk",
+    "cli",
+    "typescript",
+    "agent-skills",
+    "blueping"
+  ],
+  "homepage": "https://blueping.dev",
+  "bugs": {
+    "url": "https://blueping.dev/support",
+    "email": "hello@blueping.dev"
+  },
+  "license": "MIT",
+  "author": "Blueping <hello@blueping.dev> (https://blueping.dev)",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "blueping": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "skills"
+  ],
+  "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
+    "build": "npm run clean && tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p test/tsconfig.json",
+    "test": "npm run build && tsc -p test/tsconfig.json && node --test --test-reporter=spec test/*.test.mjs",
+    "prepublishOnly": "npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^18.19.130",
+    "typescript": "^7.0.2"
+  }
+}
