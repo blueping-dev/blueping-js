@@ -822,7 +822,7 @@ export class Blueping {
    * claims the agent. `client` is ready to use with the new key. Never retried: a second call makes a second agent.
    *
    * ```ts
-   * const { client, inbox } = await Blueping.signup({ name: "Acme Support", ownerEmail: "owner@acme.com" });
+   * const { client, inbox } = await Blueping.signup({ name: "Acme Support", ownerEmail: "owner@example.com" });
    * const { code } = await client.inboxes.waitForCode(inbox.id, { from: "service.example" });
    * ```
    */

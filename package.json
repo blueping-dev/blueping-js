@@ -1,6 +1,6 @@
 {
   "name": "blueping",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Email inboxes for AI agents: the Blueping client for Node.js. One call gives an agent its own inbox; read mail as JSON, wait for verification codes (OTP), send and reply. Typed, with a CLI and no dependencies.",
   "keywords": [
     "email",

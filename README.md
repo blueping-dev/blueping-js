@@ -14,7 +14,7 @@ An agent can have its own inbox, `username@blueping.dev`, in one call, with no k
 ```js
 import { Blueping } from "blueping";
 
-const { api_key, client, inbox } = await Blueping.signup({ name: "Acme Support", ownerEmail: "you@acme.com" });
+const { api_key, client, inbox } = await Blueping.signup({ name: "Acme Support", ownerEmail: "you@example.com" });
 // Keep api_key: this is the only answer that shows it.
 
 // Sign up to a service with inbox.address, then wait for its code or its sign-in link.
@@ -41,10 +41,10 @@ await client.inboxes.send(inbox.id, { to: "ana@example.com", subject: "Your invo
 The rest of the mailbox works the same way:
 
 ```js
-await client.messages.forward(page.data[0].id, { to: "accounting@acme.com", text: "For the books." });
+await client.messages.forward(page.data[0].id, { to: "accounting@example.com", text: "For the books." });
 await client.messages.label(page.data[0].id, { add: ["invoices"] });
 const { text } = await client.messages.attachmentText(page.data[0].id, page.data[0].attachments[0].id); // what the file says
-const draft = await client.drafts.create(inbox.id, { to: "ana@acme.com", subject: "Reminder", text: "Tomorrow at 9.", sendAt: new Date(Date.now() + 3_600_000) });
+const draft = await client.drafts.create(inbox.id, { to: "ana@example.com", subject: "Reminder", text: "Tomorrow at 9.", sendAt: new Date(Date.now() + 3_600_000) });
 await client.rules.add(inbox.id, { direction: "receive", action: "block", value: "@spam.example" });
 ```
 

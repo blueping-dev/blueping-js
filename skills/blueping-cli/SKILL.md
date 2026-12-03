@@ -1,7 +1,7 @@
 ---
 name: blueping-cli
 description: Work a Blueping email inbox from the shell with the blueping CLI: sign the agent up, make an inbox, wait for a verification code, read, send and reply. Use when an agent with a terminal needs an email address of its own, must receive a sign-up code, or has to read or answer email.
-license: Proprietary
+license: MIT
 compatibility: Needs Node.js 18 or later and network access. The CLI is the npm package blueping, run with npx.
 ---
 
